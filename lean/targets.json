@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-235133-EC4D-HannaA381361DivisibilityByFive",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)$ be the formal power series specified below. Define the terms $a(n)$ of OEIS A381361 by its exponential generating function\n$$A(x)=\\sum_{n\\ge 0} a(n)\\frac{x^n}{n!}.$$\nShow that $a(n)$ is divisible by $5$ for every natural number $n>4$.",
+          "title": "Hanna’s divisibility-by-five conjecture for OEIS A381361",
+          "value": "The conjecture asks whether all exponential generating function coefficients from index five onward are multiples of five."
+        },
+        "zh": {
+          "statement": "设 $A(x)$ 为下文定义的形式幂级数。OEIS A381361 的项 $a(n)$ 由指数生成函数\n$$A(x)=\\sum_{n\\ge 0} a(n)\\frac{x^n}{n!}$$\n给出。证明对于所有自然数下标 $n>4$，$a(n)$ 均可被 $5$ 整除。",
+          "title": "Hanna 关于 OEIS A381361 数列被五整除的猜想",
+          "value": "这条猜想提出，从下标五开始，指数生成函数的系数是否全为五的倍数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "The second comment in revision 25 of the OEIS entry A381361.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna supplied the defining series and proposed the divisibility conjecture in the OEIS entry.",
+        "revision": "04ee784dbb94216793f6a432daa2298e4be49683",
+        "sha256": "fae47553b5b2988ecbd82f274fceac5f47731b6f474b2324f271936a5f4e3ef2"
+      },
+      "state": "preparing",
+      "target_digest": "c1a2ddfb98b1f1b09f4a75dd674fc8926d77215700ed1b29b0b3ea2260a0de81"
+    }
+  }
 }
