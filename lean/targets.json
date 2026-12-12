@@ -24,6 +24,30 @@
           "value": "这条猜想提出，从下标五开始，指数生成函数的系数是否全为五的倍数。"
         }
       },
+      "review": {
+        "boundary_cases": "The source series has constant coefficient one and the primitive has constant coefficient zero. The cutoff excludes index four and starts at index five.",
+        "correspondence": {
+          "conclusion": "For each eligible term of each normalized source series, the exponential generating coefficient equals five times an integer.",
+          "correspondence": "The local source predicate represents the displayed equation using a formal primitive. Multiplication by the index factorial translates ordinary coefficients to sequence terms. The existential integer witness expresses congruence to zero modulo five.",
+          "definitions": "The generating function is a rational formal series with constant coefficient one. Its logarithmic primitive starts at zero and has derivative given by taking absolute values of the ordinary coefficients of the inverse of the square of the series.",
+          "hypotheses": "The displayed implicit equation, the rational formal series domain and the index guard specify the hypotheses. The proof obligation also makes the implicit existence presupposition explicit.",
+          "reviewer": "site-review-Rxbp8ucvLMyhHFXeObbauKnzNbP8_lyFqzWYix6H6_Q",
+          "scope": "The second comment is independently posed in the original OEIS entry. The first comment asks whether every term is odd and has a separate, fixed proof.",
+          "source_statement": "Paul D. Hanna’s second comment in OEIS A381361 revision twenty-five asks whether every term with natural index strictly larger than four is zero modulo five."
+        },
+        "dependencies": "The target imports Mathlib. The source name, first formula line, second comment, expansion and offset supply the mathematical data. The fixed oddness development supplies evidence for existence, uniqueness and integrality.",
+        "domains": "The series and its primitive have rational formal coefficients. Indices are natural numbers beginning with zero. Multiples of five use an integer witness.",
+        "evidence": {
+          "audit_sha256": "aab07bdc3508e1400fa3b0b11841bcd50e02b5ddd7c8f27e00ce3667ae8ae491",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aef001dea2861520bd7b07130154afdb76873e29e34e5fd037f95e5d3c9bebf9"
+        },
+        "nonvacuity": "The frozen proposition separately requires a normalized source series to exist. The fixed upstream oddness development establishes existence and uniqueness for the shared source equation.",
+        "preparer": "site-publication-04ee784dbb94216793f6a432daa2298e4be49683",
+        "reviewer": "site-review-Rxbp8ucvLMyhHFXeObbauKnzNbP8_lyFqzWYix6H6_Q",
+        "source_sha256": "fae47553b5b2988ecbd82f274fceac5f47731b6f474b2324f271936a5f4e3ef2",
+        "target_digest": "c1a2ddfb98b1f1b09f4a75dd674fc8926d77215700ed1b29b0b3ea2260a0de81"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "04ee784dbb94216793f6a432daa2298e4be49683",
         "sha256": "fae47553b5b2988ecbd82f274fceac5f47731b6f474b2324f271936a5f4e3ef2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c1a2ddfb98b1f1b09f4a75dd674fc8926d77215700ed1b29b0b3ea2260a0de81"
     }
   }
