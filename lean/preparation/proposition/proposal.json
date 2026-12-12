@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work in $\\mathbb{Q}[[x]]$. The series $A$ has constant coefficient $1$ and is specified by",
+      "id": "normalized-rational-series",
+      "lean_fragment": "  let isSourceSeries (A : PowerSeries ℚ) : Prop :=\n    PowerSeries.constantCoeff A = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A(x)=\\exp\\!\\left(\\int_0^x \\operatorname{abs}\\!\\left((A(t)^2)^{-1}\\right)\\,dt\\right).$$\nThe integral denotes the formal antiderivative with zero constant coefficient, and $\\operatorname{abs}$ takes the absolute value of each coefficient of a series.",
+      "id": "implicit-formal-equation",
+      "lean_fragment": "      ∃ I : PowerSeries ℚ,\n        PowerSeries.constantCoeff I = 0 ∧\n          PowerSeries.derivative I =\n            PowerSeries.mk (fun n : ℕ => |PowerSeries.coeff n ((A ^ 2)⁻¹)|) ∧\n          A = (PowerSeries.exp ℚ).subst I",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A(x)$ be the formal power series specified below. Define the terms $a(n)$ of OEIS A381361 by its exponential generating function",
+      "id": "source-series-existence",
+      "lean_fragment": "  (∃ A : PowerSeries ℚ, isSourceSeries A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A(x)=\\sum_{n\\ge 0} a(n)\\frac{x^n}{n!}.$$",
+      "id": "exponential-coefficient",
+      "lean_fragment": "        ∃ k : ℤ, (Nat.factorial n : ℚ) * PowerSeries.coeff n A = 5 * (k : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $a(n)$ is divisible by $5$ for every natural number $n>4$.",
+      "id": "divisibility-from-index-five",
+      "lean_fragment": "    ∀ A : PowerSeries ℚ, isSourceSeries A →\n      ∀ n : ℕ, 4 < n →\n        ∃ k : ℤ, (Nat.factorial n : ℚ) * PowerSeries.coeff n A = 5 * (k : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-04ee784dbb94216793f6a432daa2298e4be49683",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement expresses the defining equation over rational formal power series, requires a source series to exist, and states divisibility by five for every eligible term of every series satisfying the definition.",
+      "credit": "Paul D. Hanna defined the sequence and proposed the divisibility conjecture in the second comment of the cited revision. TrureTuring proved the separate assertion that every term is odd and established existence, uniqueness, and integer exponential coefficients for the common source series.",
+      "motivation": "The entry raises a divisibility question about an implicitly defined integer sequence. It asks whether the terms from index five onward are all multiples of five.",
+      "statement": "Let $A(x)$ be the formal power series specified below. Define the terms $a(n)$ of OEIS A381361 by its exponential generating function\n$$A(x)=\\sum_{n\\ge 0} a(n)\\frac{x^n}{n!}.$$\nShow that $a(n)$ is divisible by $5$ for every natural number $n>4$.",
+      "title": "Hanna’s divisibility-by-five conjecture for OEIS A381361"
+    },
+    "zh": {
+      "contribution": "形式化命题在有理系数形式幂级数中表达原方程，要求满足定义的级数确实存在，并断言每个这样的级数在相应下标处的指数生成函数系数都能被五整除。",
+      "credit": "Paul D. Hanna 给出了数列定义，并在所引版本的第二条评论提出整除猜想。TrureTuring 证明了独立的全项奇性断言，并确立了共同源级数的存在性、唯一性及指数生成函数系数的整数性。",
+      "motivation": "这条猜想考察一个由隐式方程定义的整数数列，询问从下标五开始的所有项是否都是五的倍数。",
+      "statement": "设 $A(x)$ 为下文定义的形式幂级数。OEIS A381361 的项 $a(n)$ 由指数生成函数\n$$A(x)=\\sum_{n\\ge 0} a(n)\\frac{x^n}{n!}$$\n给出。证明对于所有自然数下标 $n>4$，$a(n)$ 均可被 $5$ 整除。",
+      "title": "Hanna 关于 OEIS A381361 数列被五整除的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-235133-EC4D-HannaA381361DivisibilityByFive",
+  "review_scope": {
+    "boundary_cases": "The source series has constant coefficient one and the primitive has constant coefficient zero. The cutoff excludes index four and starts at index five.",
+    "correspondence": {
+      "conclusion": "For each eligible term of each normalized source series, the exponential generating coefficient equals five times an integer.",
+      "correspondence": "The local source predicate represents the displayed equation using a formal primitive. Multiplication by the index factorial translates ordinary coefficients to sequence terms. The existential integer witness expresses congruence to zero modulo five.",
+      "definitions": "The generating function is a rational formal series with constant coefficient one. Its logarithmic primitive starts at zero and has derivative given by taking absolute values of the ordinary coefficients of the inverse of the square of the series.",
+      "hypotheses": "The displayed implicit equation, the rational formal series domain and the index guard specify the hypotheses. The proof obligation also makes the implicit existence presupposition explicit.",
+      "reviewer": "site-review-Rxbp8ucvLMyhHFXeObbauKnzNbP8_lyFqzWYix6H6_Q",
+      "scope": "The second comment is independently posed in the original OEIS entry. The first comment asks whether every term is odd and has a separate, fixed proof.",
+      "source_statement": "Paul D. Hanna’s second comment in OEIS A381361 revision twenty-five asks whether every term with natural index strictly larger than four is zero modulo five."
+    },
+    "dependencies": "The target imports Mathlib. The source name, first formula line, second comment, expansion and offset supply the mathematical data. The fixed oddness development supplies evidence for existence, uniqueness and integrality.",
+    "domains": "The series and its primitive have rational formal coefficients. Indices are natural numbers beginning with zero. Multiples of five use an integer witness.",
+    "nonvacuity": "The frozen proposition separately requires a normalized source series to exist. The fixed upstream oddness development establishes existence and uniqueness for the shared source equation.",
+    "preparer": "site-publication-04ee784dbb94216793f6a432daa2298e4be49683",
+    "reviewer": "site-review-Rxbp8ucvLMyhHFXeObbauKnzNbP8_lyFqzWYix6H6_Q",
+    "source_sha256": "fae47553b5b2988ecbd82f274fceac5f47731b6f474b2324f271936a5f4e3ef2",
+    "target_digest": "c1a2ddfb98b1f1b09f4a75dd674fc8926d77215700ed1b29b0b3ea2260a0de81"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "The second comment in revision 25 of the OEIS entry A381361.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna supplied the defining series and proposed the divisibility conjecture in the OEIS entry.",
+    "revision": "04ee784dbb94216793f6a432daa2298e4be49683",
+    "sha256": "fae47553b5b2988ecbd82f274fceac5f47731b6f474b2324f271936a5f4e3ef2"
+  },
+  "source_digest": "fae47553b5b2988ecbd82f274fceac5f47731b6f474b2324f271936a5f4e3ef2",
+  "sources": {
+    "README.md": {
+      "sha256": "fae47553b5b2988ecbd82f274fceac5f47731b6f474b2324f271936a5f4e3ef2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let isSourceSeries (A : PowerSeries ℚ) : Prop :=\n    PowerSeries.constantCoeff A = 1 ∧\n      ∃ I : PowerSeries ℚ,\n        PowerSeries.constantCoeff I = 0 ∧\n          PowerSeries.derivative I =\n            PowerSeries.mk (fun n : ℕ => |PowerSeries.coeff n ((A ^ 2)⁻¹)|) ∧\n          A = (PowerSeries.exp ℚ).subst I\n  (∃ A : PowerSeries ℚ, isSourceSeries A) ∧\n    ∀ A : PowerSeries ℚ, isSourceSeries A →\n      ∀ n : ℕ, 4 < n →\n        ∃ k : ℤ, (Nat.factorial n : ℚ) * PowerSeries.coeff n A = 5 * (k : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "c1a2ddfb98b1f1b09f4a75dd674fc8926d77215700ed1b29b0b3ea2260a0de81"
+  },
+  "target_id": "proposition"
+}
