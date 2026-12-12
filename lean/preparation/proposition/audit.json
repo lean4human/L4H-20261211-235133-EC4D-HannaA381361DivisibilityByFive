@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The degree zero coefficient equals one. This fixes the initial value and determines the unit condition at degree zero.",
+      "clause": "normalized-rational-series",
+      "conclusion": "The Lean predicate imposes exactly the displayed normalization on each candidate series before the divisibility conclusion is asserted.",
+      "definitions": "The ambient type PowerSeries over the rationals represents the ordinary formal coefficients of the exponential generating function.",
+      "dependencies": "Mathlib supplies rational formal power series and their constant coefficient. The normalization agrees with the displayed OEIS expansion.",
+      "hypotheses": "The constant coefficient is one, as in the source expansion, making the series and its square units for the inverse in the defining equation.",
+      "nonvacuity": "The fixed oddness development establishes the existence and uniqueness of a rational series with this normalized source predicate.",
+      "quantifiers": "The source predicate receives a rational formal power series, and the main assertion covers every series satisfying it.",
+      "scope_and_credit": "Hanna’s entry supplies the normalized generating function. This audit uses the TrureTuring result as evidence about the common source series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Integration begins at zero in the formal sense, so the primitive has zero constant coefficient and its exponential has constant coefficient one.",
+      "clause": "implicit-formal-equation",
+      "conclusion": "The derivative equation identifies the integrand coefficient by coefficient. Substitution of the primitive into the rational exponential gives the stated series.",
+      "definitions": "The inverse is taken after squaring the series. PowerSeries.mk forms the series of absolute values of the ordinary coefficients of that inverse.",
+      "dependencies": "The target uses Mathlib formal derivatives, inversion, series construction and substitution. The source equation appears in the name and examples of revision twenty-five.",
+      "hypotheses": "Constant coefficient one makes the inverse meaningful, and the primitive has constant coefficient zero so formal exponential substitution is defined.",
+      "nonvacuity": "The fixed proof constructs a source series and uses the same zero-constant primitive, coefficientwise absolute value, and exponential substitution.",
+      "quantifiers": "For each candidate series the source predicate requires a formal primitive with the prescribed derivative and zero constant coefficient.",
+      "scope_and_credit": "The equation and coefficientwise absolute value are credited to Paul D. Hanna. The fifth formula is a separate identity and is outside the defining predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness has constant coefficient one and its primitive has constant coefficient zero. The index cutoff applies to divisibility alone.",
+      "clause": "source-series-existence",
+      "conclusion": "The existence conjunct makes that presupposition explicit. The fixed unique existence result connects the universal statement to the single OEIS sequence.",
+      "definitions": "The witness satisfies the same local source predicate that constrains the universal statement, including the primitive and the exponential equation.",
+      "dependencies": "The zero-constant primitive and the normalization are part of the predicate. The fixed upstream existence evidence is used to justify correspondence.",
+      "hypotheses": "The source presents the series by its normalized implicit equation and gives coefficients of that series. The README presupposes this defined object.",
+      "nonvacuity": "The fixed oddness declaration proves the existence conjunct for the common source definition. Its underlying construction also establishes uniqueness.",
+      "quantifiers": "The first conjunct asserts the existence of at least one normalized rational source series. The second conjunct then ranges over all such series.",
+      "scope_and_credit": "The original conjecture concerns Hanna’s specified series. The formal existence conjunct records the presupposition behind defining its terms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source sum starts at zero, where the factorial equals one. The divisibility obligation begins at index five.",
+      "clause": "exponential-coefficient",
+      "conclusion": "The left side of the Lean equality is exactly the source sequence term at the same index and in the same normalization.",
+      "definitions": "The source sum divides each sequence term by the factorial of its index. Multiplying the ordinary coefficient by that factorial recovers the sequence term.",
+      "dependencies": "The first formula line of the OEIS entry defines the normalization. Mathlib supplies the coefficient map and natural factorial in the target.",
+      "hypotheses": "Coefficients are taken over the rationals, so every natural factorial is nonzero and its use in the exponential normalization is meaningful.",
+      "nonvacuity": "The fixed upstream source construction establishes integer exponential coefficients for the normalized series. The conjectured equation gives an integer multiple witness at each eligible index.",
+      "quantifiers": "For every eligible natural index, Lean evaluates the corresponding ordinary coefficient of the chosen rational formal power series.",
+      "scope_and_credit": "The normalization is part of Hanna’s sequence definition and is shared with the independently posed oddness statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index four is excluded and its listed term is forty-one. Index five is included and its listed term is two hundred twenty-five.",
+      "clause": "divisibility-from-index-five",
+      "conclusion": "The positive assertion is divisibility by five. The order in the Lean guard and the integer witness express the original congruence to zero.",
+      "definitions": "A sequence term is divisible by five exactly when it equals five times an integer, with both sides of the displayed Lean equation interpreted in the rationals.",
+      "dependencies": "The second comment supplies the modulus and strict bound. The first formula line supplies the term normalization, and the offset starts it at zero.",
+      "hypotheses": "The divisibility assertion assumes the source predicate and the strict lower bound on the index. Other data in the entry serve as checks on that scope.",
+      "nonvacuity": "The source predicate has a witness by the fixed existence evidence, and index five meets the guard, so the universal assertion has a concrete instance.",
+      "quantifiers": "The statement ranges over every normalized rational solution and every natural index strictly larger than four, with an integer witness for each index.",
+      "scope_and_credit": "Paul D. Hanna posed this as the second comment in revision twenty-five. The fixed TrureTuring proof settles the first comment, which asks about parity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aef001dea2861520bd7b07130154afdb76873e29e34e5fd037f95e5d3c9bebf9",
+  "repository": "lean4human/L4H-20261211-235133-EC4D-HannaA381361DivisibilityByFive",
+  "reviewer_operation": "site-review-Rxbp8ucvLMyhHFXeObbauKnzNbP8_lyFqzWYix6H6_Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete second comment in the fixed twenty-fifth revision of OEIS A381361, its defining equation in the entry name, the exponential generating function normalization in the first formula line, the example expansion and the zero starting offset. The audit accounts for the rational series and its constant coefficient, the formal primitive and coefficientwise absolute value, the existence presupposition, the factorial normalization, the strict index bound and the integer multiple conclusion. The first comment is the separate parity question addressed by the fixed TrureTuring declaration.",
+  "source_digest": "fae47553b5b2988ecbd82f274fceac5f47731b6f474b2324f271936a5f4e3ef2",
+  "target_id": "proposition"
+}
